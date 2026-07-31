@@ -1,0 +1,11 @@
+import sqlite3
+conn= sqlite3.connect("voting.db")
+cursor=conn.cursor()
+cursor.execute("""CREATE TABLE IF NOT EXISTS voters(voter_id TEXT PRIMARY KEY,name TEXT NOT NULL,age INTEGER NOT NULL,has_voted INTEGER DEFAULT 0)""")
+cursor.execute("""CREATE TABLE IF NOT EXISTS Candidates(candidate_id INTEGER PRIMARY KEY,candidate_name TEXT NOT NULL,party TEXT NOT NULL)""")
+cursor.execute("""CREATE TABLE IF NOT EXISTS votes(vote_id INTEGER PRIMARY KEY AUTOINCREMENT,voter_id TEXT,candidate_id INTEGER)""")
+cursor.execute("""CREATE TABLE IF NOT EXISTS election(election_id INTEGER PRIMARY KEY, election_name TEXT,start_date TEXT,end_date TEXT)""")
+cursor.execute("""CREATE TABLE IF NOT EXISTS election_status(status TEXT)""")
+conn.commit()
+conn.close()
+print("All Tables Created Successfully")
